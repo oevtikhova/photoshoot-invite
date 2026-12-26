@@ -323,12 +323,13 @@
     <div class="actions">
         <button class="btn" id="copy-btn" type="button">Скопировать выбор</button>
         <a class="btn secondary" id="photographer-link" href="https://t.me/username" target="_blank" rel="noopener">Написать фотографу</a>
+        <button type="button" onclick="sendToTelegram()">Отправить в Telegram</button>
         <button class="btn secondary" type="button" onclick="window.print()">Распечатать</button>
     </div>
 </section>
 
 <script>
-    const CALENDAR_URL = "https://example.com/dates";
+    const CALENDAR_URL = "https://oevtikhova.github.io/photoshoot-invite/";
     const PHOTOGRAPHER_URL = "https://t.me/username";
     const DATES = ["27 декабря", "3 января", "4 января", "10 января"];
     const STORAGE_KEY = "photoshoot_selected_dates_v1";
@@ -379,6 +380,13 @@
         await navigator.clipboard.writeText(text);
         alert("Скопировано в буфер обмена:\n" + text);
     });
+    
+    function sendToTelegram() {
+  const el = document.getElementById("selected-dates");
+  const datesText = el ? el.textContent.trim() : "";
+  const text = encodeURIComponent("Здравствуйте! Выбранные даты на фотосессию: " + datesText);
+  window.open("https://t.me/your_username?text=" + text, "_blank");
+}
 </script>
 </body>
 </html>
