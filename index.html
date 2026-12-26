@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Приглашение на мужскую фотосессию</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Marck+Script&display=swap"
+            rel="stylesheet"
+    />
+    <style>
+        :root {
+            --gold: #dfc389;
+            --text: #f3efe6;
+            --panel: #0b1624;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 12px;
+            background: #060d16;
+            color: var(--text);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Открытка в точных пропорциях под bg.jpg */
+        .card {
+            position: relative;
+            width: min(100%, 520px);
+            aspect-ratio: 3 / 4.24;
+            background: #0a1b2e url("bg.jpg") center / 100% 100% no-repeat;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+            container-type: inline-size;
+        }
+
+        .layer {
+            position: absolute;
+            inset: 0;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* 1. Заголовок и обращение */
+        .hero-text {
+            position: absolute;
+            top: 31%;
+            left: 11%;
+            right: 11%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75cqw;
+        }
+
+        .hero-text h1 {
+            margin: 0;
+            font-size: 6.9cqw;
+            line-height: 1.02;
+            letter-spacing: 0.11em;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-text h2 {
+            margin: 0;
+            font-size: 3.5cqw;
+            letter-spacing: 0.08em;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .hero-text .lead {
+            margin: 0.6cqw auto 0;
+            max-width: 96%;
+            font-style: italic;
+            font-size: 2.65cqw;
+            line-height: 1.24;
+            color: var(--text);
+        }
+
+        /* 2. Центральная табличка (Дата, место, стиль) */
+        .middle-box {
+            position: absolute;
+            top: 57.6%;
+            bottom: 25.4%;
+            left: 20.5%;        /* чуть расширили от заклёпок, чтобы строки не переносились */
+            right: 20.5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.75cqw;
+            font-size: 2.85cqw; /* было 2.45cqw */
+            line-height: 1.15;
+        }
+
+        .box-label {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            font-size: 3.05cqw; /* было 2.55cqw */
+            margin-bottom: 0.1cqw;
+        }
+
+        .dress-code {
+            opacity: 0.94;
+            font-style: italic;
+            font-size: 2.6cqw;  /* было 2.25cqw */
+            margin-top: 0.25cqw;
+        }
+
+        /* 3. Нижняя рамка с QR-кодом */
+        .qr-area {
+            position: absolute;
+            top: 79.2%;
+            bottom: 9.0%;
+            left: 25.5%;
+            right: 25.5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3cqw;
+            padding: 0 1.5%;
+            text-align: left;
+        }
+
+        .qr-area img {
+            height: 80%;
+            aspect-ratio: 1 / 1;
+            background: #fff;
+            padding: 1cqw;
+            border-radius: 1cqw;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .qr-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7cqw;
+        }
+
+        .qr-text strong {
+            color: var(--gold);
+            font-size: 2.85cqw;
+            line-height: 1.1;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+
+        .qr-text span {
+            font-style: italic;
+            font-size: 2.35cqw;
+            line-height: 1.15;
+            color: var(--text);
+            opacity: 0.95;
+        }
+
+        /* 4. Нижняя лента — каллиграфия внутри синей плашки */
+        .bottom-ribbon {
+            position: absolute;
+            bottom: 3.75%;
+            left: 31%;
+            right: 31%;
+            font-family: "Marck Script", cursive;
+            font-size: 1.95cqw;
+            line-height: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text);
+            letter-spacing: 0.01em;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Панель управления под открыткой (не печатается) */
+        .controls {
+            width: min(100%, 520px);
+            background: var(--panel);
+            border: 1px solid rgba(223, 195, 137, 0.28);
+            border-radius: 12px;
+            padding: 16px;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: grid;
+            gap: 12px;
+        }
+
+        .controls-title {
+            font-size: 13px;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .dates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .date-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(223, 195, 137, 0.4);
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .date-btn.active {
+            background: var(--gold);
+            color: #0b1624;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 0;
+            background: var(--gold);
+            color: #0b1624;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn.secondary {
+            background: #162940;
+            color: var(--text);
+            border: 1px solid rgba(223, 195, 137, 0.35);
+        }
+
+        @media print {
+            @page {
+                size: A5 portrait;
+                margin: 0;
+            }
+
+            body {
+                padding: 0;
+                background: none;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .card {
+                width: 148mm;
+                height: 209mm;
+                box-shadow: none;
+                border-radius: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+<article class="card">
+    <div class="layer">
+        <div class="hero-text">
+            <h1>ПРИГЛАШЕНИЕ</h1>
+            <h2>НА МУЖСКУЮ ФОТОСЕССИЮ</h2>
+            <p class="lead">
+                За плечами нашей семьи — тысячи пройденных миль и сотни погружений,<br />
+                но одного важного «похода» у нас ещё не было. Пора это исправить!<br />
+                Приглашаю главных мужчин нашей семьи на новогоднюю фотосессию —<br />
+                тёплые кадры останутся в семейном архиве на долгие годы.
+            </p>
+        </div>
+
+        <div class="middle-box">
+            <div>
+                <div class="box-label"> ДАТА И ВРЕМЯ </div>
+                <div id="selected-dates">Декабрь 2026 — Январь 2027 (выберем вместе)</div>
+            </div>
+            <div>
+                <div class="box-label"> МЕСТО </div>
+                <div>Фотостудия (адрес сообщим дополнительно)</div>
+            </div>
+            <div class="dress-code">
+                Стиль: парадная или сдержанный образ
+            </div>
+        </div>
+
+        <div class="qr-area">
+            <img id="qr-img" alt="QR-код для записи" />
+            <div class="qr-text">
+                <strong>КАЛЕНДАРЬ<br />И ФОТОГРАФ</strong>
+                <span>Наведите камеру, чтобы выбрать дату</span>
+            </div>
+        </div>
+
+        <div class="bottom-ribbon">С Новым годом! Гордость и опора семьи.</div>
+    </div>
+</article>
+
+<section class="controls">
+    <div>
+        <div class="controls-title">Выберите удобные даты (сразу отобразятся на открытке):</div>
+        <div class="dates" id="dates-list"></div>
+    </div>
+
+    <div class="actions">
+        <button class="btn" id="copy-btn" type="button">Скопировать выбор</button>
+        <a class="btn secondary" id="photographer-link" href="https://t.me/username" target="_blank" rel="noopener">Написать фотографу</a>
+        <button class="btn secondary" type="button" onclick="window.print()">Распечатать</button>
+    </div>
+</section>
+
+<script>
+    const CALENDAR_URL = "https://example.com/dates";
+    const PHOTOGRAPHER_URL = "https://t.me/username";
+    const DATES = ["27 декабря", "3 января", "4 января", "10 января"];
+    const STORAGE_KEY = "photoshoot_selected_dates_v1";
+
+    document.getElementById("photographer-link").href = PHOTOGRAPHER_URL;
+    document.getElementById("qr-img").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" +
+        encodeURIComponent(CALENDAR_URL);
+
+    let initialDates = [];
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(saved)) {
+            initialDates = saved.filter((d) => DATES.includes(d));
+        }
+    } catch (_) {}
+
+    const chosen = new Set(initialDates);
+    const datesEl = document.getElementById("dates-list");
+    const selectedEl = document.getElementById("selected-dates");
+
+    function renderDates() {
+        selectedEl.textContent = chosen.size
+            ? [...chosen].join(", ")
+            : "Декабрь 2026 — Январь 2027 (выберем вместе)";
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([...chosen]));
+        } catch (_) {}
+    }
+
+    DATES.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-btn" + (chosen.has(d) ? " active" : "");
+        btn.textContent = d;
+        btn.addEventListener("click", () => {
+            chosen.has(d) ? chosen.delete(d) : chosen.add(d);
+            btn.classList.toggle("active");
+            renderDates();
+        });
+        datesEl.appendChild(btn);
+    });
+
+    renderDates();
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+        const text = `Выбранные даты на фотосессию: ${chosen.size ? [...chosen].join(", ") : "ещё не выбраны"}`;
+        await navigator.clipboard.writeText(text);
+        alert("Скопировано в буфер обмена:\n" + text);
+    });
+</script>
+</body>
+</html>
