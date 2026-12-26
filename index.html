@@ -17,7 +17,9 @@
             --panel: #0b1624;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
         }
 
@@ -95,13 +97,13 @@
             position: absolute;
             top: 57.6%;
             bottom: 25.4%;
-            left: 20.5%;        /* чуть расширили от заклёпок, чтобы строки не переносились */
+            left: 20.5%;
             right: 20.5%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             gap: 0.75cqw;
-            font-size: 2.85cqw; /* было 2.45cqw */
+            font-size: 2.85cqw;
             line-height: 1.15;
         }
 
@@ -109,14 +111,14 @@
             color: var(--gold);
             font-weight: 700;
             letter-spacing: 0.12em;
-            font-size: 3.05cqw; /* было 2.55cqw */
+            font-size: 3.05cqw;
             margin-bottom: 0.1cqw;
         }
 
         .dress-code {
             opacity: 0.94;
             font-style: italic;
-            font-size: 2.6cqw;  /* было 2.25cqw */
+            font-size: 2.6cqw;
             margin-top: 0.25cqw;
         }
 
@@ -290,11 +292,11 @@
 
         <div class="middle-box">
             <div>
-                <div class="box-label"> ДАТА И ВРЕМЯ </div>
+                <div class="box-label">ДАТА И ВРЕМЯ</div>
                 <div id="selected-dates">Декабрь 2026 — Январь 2027 (выберем вместе)</div>
             </div>
             <div>
-                <div class="box-label"> МЕСТО </div>
+                <div class="box-label">МЕСТО</div>
                 <div>Фотостудия (адрес сообщим дополнительно)</div>
             </div>
             <div class="dress-code">
@@ -322,22 +324,23 @@
 
     <div class="actions">
         <button class="btn" id="copy-btn" type="button">Скопировать выбор</button>
-        <a class="btn secondary" id="photographer-link" href="https://t.me/username" target="_blank" rel="noopener">Написать фотографу</a>
-        <button type="button" onclick="sendToTelegram()">Отправить в Telegram</button>
+        <a class="btn secondary" id="photographer-link" href="#" target="_blank" rel="noopener">Написать фотографу</a>
+        <button class="btn secondary" id="send-tg-btn" type="button">Отправить в Telegram</button>
         <button class="btn secondary" type="button" onclick="window.print()">Распечатать</button>
     </div>
 </section>
 
 <script>
-    const CALENDAR_URL = "https://oevtikhova.github.io/photoshoot-invite/";
+    const INVITE_URL = "https://oevtikhova.github.io/photoshoot-invite/";
     const PHOTOGRAPHER_URL = "https://t.me/username";
+    const TELEGRAM_SEND_USERNAME = "your_username";
     const DATES = ["27 декабря", "3 января", "4 января", "10 января"];
     const STORAGE_KEY = "photoshoot_selected_dates_v1";
 
     document.getElementById("photographer-link").href = PHOTOGRAPHER_URL;
     document.getElementById("qr-img").src =
         "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" +
-        encodeURIComponent(CALENDAR_URL);
+        encodeURIComponent(INVITE_URL);
 
     let initialDates = [];
     try {
@@ -350,6 +353,10 @@
     const chosen = new Set(initialDates);
     const datesEl = document.getElementById("dates-list");
     const selectedEl = document.getElementById("selected-dates");
+
+    function getSelectedDatesLabel() {
+        return chosen.size ? [...chosen].join(", ") : "ещё не выбраны";
+    }
 
     function renderDates() {
         selectedEl.textContent = chosen.size
@@ -366,7 +373,11 @@
         btn.className = "date-btn" + (chosen.has(d) ? " active" : "");
         btn.textContent = d;
         btn.addEventListener("click", () => {
-            chosen.has(d) ? chosen.delete(d) : chosen.add(d);
+            if (chosen.has(d)) {
+                chosen.delete(d);
+            } else {
+                chosen.add(d);
+            }
             btn.classList.toggle("active");
             renderDates();
         });
@@ -376,17 +387,22 @@
     renderDates();
 
     document.getElementById("copy-btn").addEventListener("click", async () => {
-        const text = `Выбранные даты на фотосессию: ${chosen.size ? [...chosen].join(", ") : "ещё не выбраны"}`;
-        await navigator.clipboard.writeText(text);
-        alert("Скопировано в буфер обмена:\n" + text);
+        const text = `Выбранные даты на фотосессию: ${getSelectedDatesLabel()}`;
+        try {
+            await navigator.clipboard.writeText(text);
+            alert("Скопировано в буфер обмена:\n" + text);
+        } catch (_) {
+            prompt("Скопируйте текст вручную:", text);
+        }
     });
-    
-    function sendToTelegram() {
-  const el = document.getElementById("selected-dates");
-  const datesText = el ? el.textContent.trim() : "";
-  const text = encodeURIComponent("Здравствуйте! Выбранные даты на фотосессию: " + datesText);
-  window.open("https://t.me/your_username?text=" + text, "_blank");
-}
+
+    document.getElementById("send-tg-btn").addEventListener("click", () => {
+        const text = encodeURIComponent(
+            `Здравствуйте! Выбранные даты на фотосессию: ${getSelectedDatesLabel()}`
+        );
+        const username = TELEGRAM_SEND_USERNAME.replace(/^@/, "");
+        window.open(`https://t.me/${username}?text=${text}`, "_blank", "noopener");
+    });
 </script>
 </body>
 </html>
