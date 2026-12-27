@@ -12,9 +12,10 @@
     />
     <style>
         :root {
-            --gold: #dfc389;
-            --text: #f3efe6;
-            --panel: #0b1624;
+            --silver: #e5e5e8;
+            --text: #f5f5f7;
+            --muted: #b6b6be;
+            --panel: #141417;
         }
 
         *,
@@ -26,7 +27,7 @@
         body {
             margin: 0;
             padding: 24px 12px;
-            background: #060d16;
+            background: #09090b;
             color: var(--text);
             font-family: "Cormorant Garamond", Georgia, serif;
             display: flex;
@@ -35,15 +36,15 @@
             gap: 20px;
         }
 
-        /* Открытка в точных пропорциях под bg.jpg */
+        /* Открытка в пропорциях под bg.jpg */
         .card {
             position: relative;
             width: min(100%, 520px);
             aspect-ratio: 3 / 4.24;
-            background: #0a1b2e url("bg.jpg") center / 100% 100% no-repeat;
-            border-radius: 6px;
+            background: #0d0d0f url("bg.jpg") center / 100% 100% no-repeat;
+            border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
             container-type: inline-size;
         }
 
@@ -57,92 +58,103 @@
         /* 1. Заголовок и обращение */
         .hero-text {
             position: absolute;
-            top: 31%;
-            left: 11%;
-            right: 11%;
+            top: 15%;
+            left: 12%;
+            right: 12%;
             display: flex;
             flex-direction: column;
-            gap: 0.75cqw;
+            gap: 1.1cqw;
         }
 
         .hero-text h1 {
             margin: 0;
-            font-size: 6.9cqw;
+            font-size: 7.2cqw;
             line-height: 1.02;
-            letter-spacing: 0.11em;
-            font-weight: 700;
-            color: var(--gold);
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+            letter-spacing: 0.14em;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
         }
 
         .hero-text h2 {
             margin: 0;
-            font-size: 3.5cqw;
-            letter-spacing: 0.08em;
-            color: var(--gold);
-            font-weight: 600;
+            font-size: 3.1cqw;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--silver);
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
         }
 
         .hero-text .lead {
-            margin: 0.6cqw auto 0;
-            max-width: 96%;
+            margin: 1.4cqw auto 0;
+            max-width: 94%;
             font-style: italic;
-            font-size: 2.65cqw;
-            line-height: 1.24;
+            font-size: 2.85cqw;
+            line-height: 1.32;
             color: var(--text);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
         }
 
-        /* 2. Центральная табличка (Дата, место, стиль) */
+        /* 2. Центральный блок (Дата, место, стиль) */
         .middle-box {
             position: absolute;
-            top: 57.6%;
-            bottom: 25.4%;
-            left: 20.5%;
-            right: 20.5%;
+            top: 43%;
+            bottom: 31%;
+            left: 14%;
+            right: 14%;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 0.75cqw;
-            font-size: 2.85cqw;
-            line-height: 1.15;
+            gap: 1.5cqw;
+            font-size: 3cqw;
+            line-height: 1.2;
         }
 
         .box-label {
-            color: var(--gold);
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            font-size: 3.05cqw;
-            margin-bottom: 0.1cqw;
+            color: var(--muted);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-size: 2cqw;
+            margin-bottom: 0.35cqw;
+        }
+
+        .box-value {
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
         }
 
         .dress-code {
-            opacity: 0.94;
+            opacity: 0.92;
             font-style: italic;
-            font-size: 2.6cqw;
-            margin-top: 0.25cqw;
+            font-size: 2.75cqw;
+            margin-top: 0.4cqw;
+            color: var(--silver);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
         }
 
-        /* 3. Нижняя рамка с QR-кодом */
+        /* 3. Блок с QR-кодом над нижней плашкой */
         .qr-area {
             position: absolute;
-            top: 79.2%;
-            bottom: 9.0%;
-            left: 25.5%;
-            right: 25.5%;
+            top: 70.5%;
+            bottom: 16.5%;
+            left: 18%;
+            right: 18%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 3cqw;
-            padding: 0 1.5%;
+            gap: 3.2cqw;
             text-align: left;
         }
 
         .qr-area img {
-            height: 80%;
+            height: 82%;
             aspect-ratio: 1 / 1;
             background: #fff;
             padding: 1cqw;
-            border-radius: 1cqw;
+            border-radius: 0.8cqw;
             display: block;
             flex-shrink: 0;
         }
@@ -150,48 +162,50 @@
         .qr-text {
             display: flex;
             flex-direction: column;
-            gap: 0.7cqw;
+            gap: 0.6cqw;
         }
 
         .qr-text strong {
-            color: var(--gold);
-            font-size: 2.85cqw;
-            line-height: 1.1;
-            letter-spacing: 0.05em;
-            font-weight: 700;
+            color: #ffffff;
+            font-size: 2.7cqw;
+            line-height: 1.15;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
         .qr-text span {
             font-style: italic;
-            font-size: 2.35cqw;
+            font-size: 2.4cqw;
             line-height: 1.15;
-            color: var(--text);
-            opacity: 0.95;
+            color: var(--silver);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
-        /* 4. Нижняя лента — каллиграфия внутри синей плашки */
+        /* 4. Нижняя плашка */
         .bottom-ribbon {
             position: absolute;
-            bottom: 3.75%;
-            left: 31%;
-            right: 31%;
+            bottom: 9.7%;
+            left: 26%;
+            right: 26%;
             font-family: "Marck Script", cursive;
-            font-size: 1.95cqw;
+            font-size: 2.55cqw;
             line-height: 1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             color: var(--text);
-            letter-spacing: 0.01em;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+            letter-spacing: 0.02em;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
         }
 
         /* Панель управления под открыткой (не печатается) */
         .controls {
             width: min(100%, 520px);
             background: var(--panel);
-            border: 1px solid rgba(223, 195, 137, 0.28);
-            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
             padding: 16px;
             font-family: system-ui, -apple-system, sans-serif;
             display: grid;
@@ -200,7 +214,7 @@
 
         .controls-title {
             font-size: 13px;
-            color: var(--gold);
+            color: var(--muted);
             margin-bottom: 6px;
         }
 
@@ -212,8 +226,8 @@
 
         .date-btn {
             padding: 8px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(223, 195, 137, 0.4);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
             background: transparent;
             color: var(--text);
             cursor: pointer;
@@ -221,8 +235,9 @@
         }
 
         .date-btn.active {
-            background: var(--gold);
-            color: #0b1624;
+            background: #ffffff;
+            color: #0b0b0d;
+            border-color: #ffffff;
             font-weight: 600;
         }
 
@@ -234,10 +249,10 @@
 
         .btn {
             padding: 10px 14px;
-            border-radius: 8px;
+            border-radius: 6px;
             border: 0;
-            background: var(--gold);
-            color: #0b1624;
+            background: #ffffff;
+            color: #0b0b0d;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
@@ -245,9 +260,9 @@
         }
 
         .btn.secondary {
-            background: #162940;
+            background: #202026;
             color: var(--text);
-            border: 1px solid rgba(223, 195, 137, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         @media print {
@@ -281,38 +296,38 @@
     <div class="layer">
         <div class="hero-text">
             <h1>ПРИГЛАШЕНИЕ</h1>
-            <h2>НА МУЖСКУЮ ФОТОСЕССИЮ</h2>
+            <h2>На мужскую фотосессию</h2>
             <p class="lead">
-                За плечами нашей семьи — тысячи пройденных миль и сотни погружений,<br />
-                но одного важного «похода» у нас ещё не было. Пора это исправить!<br />
-                Приглашаю главных мужчин нашей семьи на новогоднюю фотосессию —<br />
-                тёплые кадры останутся в семейном архиве на долгие годы.
+                Время летит быстро, и так важно сохранять моменты,<br />
+                когда все поколения семьи рядом.<br />
+                Приглашаем главных мужчин нашей семьи на стильную<br />
+                чёрно-белую съёмку — кадры вне времени для семейного архива.
             </p>
         </div>
 
         <div class="middle-box">
             <div>
-                <div class="box-label">ДАТА И ВРЕМЯ</div>
-                <div id="selected-dates">Декабрь 2026 — Январь 2027 (выберем вместе)</div>
+                <div class="box-label">Дата и время</div>
+                <div class="box-value" id="selected-dates">14, 15, 23 или 24 января (выберем вместе)</div>
             </div>
             <div>
-                <div class="box-label">МЕСТО</div>
-                <div>Фотостудия (адрес сообщим дополнительно)</div>
+                <div class="box-label">Место</div>
+                <div class="box-value">Фотостудия (адрес сообщим дополнительно)</div>
             </div>
             <div class="dress-code">
-                Стиль: парадная или сдержанный образ
+                Дресс-код: total black, тёмные водолазки, рубашки или пиджаки
             </div>
         </div>
 
         <div class="qr-area">
             <img id="qr-img" alt="QR-код для записи" />
             <div class="qr-text">
-                <strong>КАЛЕНДАРЬ<br />И ФОТОГРАФ</strong>
-                <span>Наведите камеру, чтобы выбрать дату</span>
+                <strong>Выбор даты<br />и связь</strong>
+                <span>Наведите камеру, чтобы открыть приглашение</span>
             </div>
         </div>
 
-        <div class="bottom-ribbon">С Новым годом! Гордость и опора семьи.</div>
+        <div class="bottom-ribbon">Характер, стиль и опора семьи</div>
     </div>
 </article>
 
@@ -334,8 +349,8 @@
     const INVITE_URL = "https://oevtikhova.github.io/photoshoot-invite/";
     const PHOTOGRAPHER_URL = "https://t.me/olgaevtikhova";
     const TELEGRAM_SEND_USERNAME = "olgaevtikhova";
-    const DATES = ["27 декабря", "3 января", "4 января", "10 января"];
-    const STORAGE_KEY = "photoshoot_selected_dates_v1";
+    const DATES = ["14 января", "15 января", "23 января", "24 января"];
+    const STORAGE_KEY = "photoshoot_selected_dates_v3";
 
     document.getElementById("photographer-link").href = PHOTOGRAPHER_URL;
     document.getElementById("qr-img").src =
@@ -361,7 +376,7 @@
     function renderDates() {
         selectedEl.textContent = chosen.size
             ? [...chosen].join(", ")
-            : "Декабрь 2026 — Январь 2027 (выберем вместе)";
+            : "14, 15, 23 или 24 января (выберем вместе)";
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify([...chosen]));
         } catch (_) {}
