@@ -56,12 +56,12 @@
 
         .hero-text {
             position: absolute;
-            top: 14%;
+            top: 13.5%;
             left: 11%;
             right: 11%;
             display: flex;
             flex-direction: column;
-            gap: 0.9cqw;
+            gap: 0.85cqw;
         }
 
         .hero-text h1 {
@@ -85,70 +85,77 @@
         }
 
         .hero-text .lead {
-            margin: 1cqw auto 0;
+            margin: 0.9cqw auto 0;
             max-width: 98%;
             font-style: italic;
-            font-size: 3.08cqw;
-            line-height: 1.25;
+            font-size: 3.1cqw;
+            line-height: 1.24;
             text-wrap: pretty;
             color: var(--text);
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92);
         }
 
         .middle-box {
             position: absolute;
-            top: 41.2%;
-            bottom: 31.8%;
-            left: 13%;
-            right: 13%;
+            top: 41.5%;
+            bottom: 31%;
+            left: 12%;
+            right: 12%;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 1.25cqw;
-            font-size: 3.15cqw;
+            gap: 1.2cqw;
+            font-size: 3.1cqw;
             line-height: 1.18;
         }
 
         .box-label {
-            color: var(--muted);
+            display: inline-block;
+            color: #e6e6ed;
             font-family: system-ui, -apple-system, sans-serif;
-            font-weight: 500;
-            letter-spacing: 0.2em;
+            font-weight: 600;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
-            font-size: 1.95cqw;
-            margin-bottom: 0.3cqw;
+            font-size: 2.05cqw;
+            margin-bottom: 0.35cqw;
+            padding: 0.15cqw 0.7cqw;
+            border-radius: 0.35cqw;
+            background: rgba(9, 9, 11, 0.45);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
         }
 
         .box-value {
             color: #ffffff;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            text-wrap: balance;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
         }
 
         .dress-code {
-            opacity: 0.93;
+            opacity: 0.94;
             font-style: italic;
             font-size: 2.75cqw;
             margin-top: 0.35cqw;
             color: var(--silver);
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            text-wrap: balance;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
         }
 
-        /* Увеличенный QR-блок и более плотная компоновка */
         .qr-area {
             position: absolute;
-            top: 67.2%;
-            bottom: 17.8%;
-            left: 16.5%;
-            right: 16.5%;
+            top: 66.5%;
+            bottom: 17%;
+            left: 15%;
+            right: 15%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 3.8cqw;
+            gap: 4.2cqw;
             text-align: left;
         }
 
         .qr-area img {
-            height: 94%;
+            height: 100%;
+            max-height: 118px;
             aspect-ratio: 1 / 1;
             background: #fff;
             padding: 1.1cqw;
@@ -181,10 +188,9 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
-        /* Точная центровка внутри нижней рамки */
         .bottom-ribbon {
             position: absolute;
-            top: 87.8%;
+            top: 87.0%;
             left: 50%;
             transform: translate(-50%, -50%);
             width: 44%;
@@ -357,11 +363,7 @@
             <h1>ПРИГЛАШЕНИЕ</h1>
             <h2>На мужскую фотосессию</h2>
             <p class="lead">
-                Сквозь годы, радости и испытания мы прошли большой путь.<br />
-                Менялись времена, но главной опорой всегда оставалась наша семья.<br />
-                Пришло время собрать всех мужчин в одном кадре —<br />
-                чтобы запечатлеть силу, характер и связь поколений,<br />
-                которые достойны остаться не только в памяти, но и на фотографиях.
+                Сквозь годы, радости и испытания мы прошли большой путь — менялись времена, но главной опорой всегда оставалась наша семья. Пришло время собрать всех мужчин в одном кадре, чтобы запечатлеть силу, характер и связь поколений, которые достойны остаться не только в памяти, но и на фотографиях.
             </p>
         </div>
 
