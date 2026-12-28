@@ -56,19 +56,19 @@
 
         .hero-text {
             position: absolute;
-            top: 14.5%;
+            top: 14%;
             left: 11%;
             right: 11%;
             display: flex;
             flex-direction: column;
-            gap: 1.1cqw;
+            gap: 0.9cqw;
         }
 
         .hero-text h1 {
             margin: 0;
-            font-size: 7.2cqw;
+            font-size: 7.1cqw;
             line-height: 1.02;
-            letter-spacing: 0.14em;
+            letter-spacing: 0.12em;
             font-weight: 600;
             color: #ffffff;
             text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
@@ -76,8 +76,8 @@
 
         .hero-text h2 {
             margin: 0;
-            font-size: 3.1cqw;
-            letter-spacing: 0.16em;
+            font-size: 3.05cqw;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--silver);
             font-weight: 500;
@@ -85,37 +85,38 @@
         }
 
         .hero-text .lead {
-    margin: 1.1cqw auto 0;
-    max-width: 98%;
-    font-style: italic;
-    font-size: 3.15cqw; /* было 2.7cqw — стало заметно крупнее */
-    line-height: 1.28;
-    color: var(--text);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-}
+            margin: 1cqw auto 0;
+            max-width: 98%;
+            font-style: italic;
+            font-size: 3.08cqw;
+            line-height: 1.25;
+            text-wrap: pretty;
+            color: var(--text);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+        }
 
-.middle-box {
-    position: absolute;
-    top: 40.5%; /* было 43% — подтягивает блок выше к тексту */
-    bottom: 33.5%;
-    left: 13%;
-    right: 13%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.4cqw;
-    font-size: 3.25cqw;
-    line-height: 1.2;
-}
+        .middle-box {
+            position: absolute;
+            top: 41.2%;
+            bottom: 31.8%;
+            left: 13%;
+            right: 13%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.25cqw;
+            font-size: 3.15cqw;
+            line-height: 1.18;
+        }
 
         .box-label {
             color: var(--muted);
             font-family: system-ui, -apple-system, sans-serif;
             font-weight: 500;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
-            font-size: 2cqw;
-            margin-bottom: 0.35cqw;
+            font-size: 1.95cqw;
+            margin-bottom: 0.3cqw;
         }
 
         .box-value {
@@ -124,33 +125,34 @@
         }
 
         .dress-code {
-            opacity: 0.92;
+            opacity: 0.93;
             font-style: italic;
             font-size: 2.75cqw;
-            margin-top: 0.4cqw;
+            margin-top: 0.35cqw;
             color: var(--silver);
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
         }
 
+        /* Увеличенный QR-блок и более плотная компоновка */
         .qr-area {
             position: absolute;
-            top: 67.5%;
-            bottom: 19.5%;
-            left: 18%;
-            right: 18%;
+            top: 67.2%;
+            bottom: 17.8%;
+            left: 16.5%;
+            right: 16.5%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 3.2cqw;
+            gap: 3.8cqw;
             text-align: left;
         }
 
         .qr-area img {
-            height: 82%;
+            height: 94%;
             aspect-ratio: 1 / 1;
             background: #fff;
-            padding: 1cqw;
-            border-radius: 0.8cqw;
+            padding: 1.1cqw;
+            border-radius: 0.9cqw;
             display: block;
             flex-shrink: 0;
         }
@@ -158,13 +160,13 @@
         .qr-text {
             display: flex;
             flex-direction: column;
-            gap: 0.6cqw;
+            gap: 0.7cqw;
         }
 
         .qr-text strong {
             color: #ffffff;
-            font-size: 2.7cqw;
-            line-height: 1.15;
+            font-size: 2.9cqw;
+            line-height: 1.14;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             font-weight: 600;
@@ -173,26 +175,28 @@
 
         .qr-text span {
             font-style: italic;
-            font-size: 2.4cqw;
-            line-height: 1.15;
+            font-size: 2.55cqw;
+            line-height: 1.18;
             color: var(--silver);
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
+        /* Точная центровка внутри нижней рамки */
         .bottom-ribbon {
             position: absolute;
-            bottom: 11.4%;
-            left: 28%;
-            right: 28%;
+            top: 87.8%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44%;
             font-family: "Marck Script", cursive;
-            font-size: 2.35cqw;
+            font-size: 2.25cqw;
             line-height: 1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            color: var(--text);
-            letter-spacing: 0.02em;
-            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+            color: var(--silver);
+            letter-spacing: 0.03em;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
         }
 
         .controls {
