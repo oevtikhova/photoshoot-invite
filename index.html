@@ -437,7 +437,6 @@
     <div class="actions">
         <button class="btn" id="vote-btn" type="button">Проголосовать</button>
         <a class="btn secondary" id="photographer-link" href="#" target="_blank" rel="noopener">Написать фотографу</a>
-        <button class="btn secondary" id="send-tg-btn" type="button">В Telegram</button>
         <button class="btn secondary" type="button" onclick="window.print()">Печать</button>
     </div>
 
@@ -452,7 +451,6 @@
 <script>
     const INVITE_URL = "https://oevtikhova.github.io/photoshoot-invite/";
     const PHOTOGRAPHER_URL = "https://t.me/olgaevtikhova";
-    const TELEGRAM_SEND_USERNAME = "olgaevtikhova";
     const DATES = ["14 января", "15 января", "23 января", "24 января"];
     const POLL_API_URL = "https://script.google.com/macros/s/AKfycbwN3DlB_TLQ4ft9ofkSh98iERkdSAIccP6G7XVdvOTNmgZ__QBdVBcJMCGHSgZmFHCs/exec";
 
@@ -490,10 +488,6 @@
     const resultsListEl = document.getElementById("results-list");
     const voteBtn = document.getElementById("vote-btn");
     const nameInput = document.getElementById("voter-name");
-
-    function getSelectedDatesLabel() {
-        return chosen.size ? [...chosen].join(", ") : "ещё не выбраны";
-    }
 
     function renderSelectedDates() {
         selectedEl.textContent = chosen.size
@@ -596,16 +590,6 @@
         } finally {
             voteBtn.disabled = false;
         }
-    });
-
-    document.getElementById("send-tg-btn").addEventListener("click", () => {
-        const name = nameInput.value.trim();
-        const prefix = name ? `Здравствуйте! Это ${name}. ` : "Здравствуйте! ";
-        const text = encodeURIComponent(
-            `${prefix}Выбранные даты на фотосессию: ${getSelectedDatesLabel()}`
-        );
-        const username = TELEGRAM_SEND_USERNAME.replace(/^@/, "");
-        window.open(`https://t.me/${username}?text=${text}`, "_blank", "noopener");
     });
 
     loadResults();
