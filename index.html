@@ -56,17 +56,17 @@
 
         .hero-text {
             position: absolute;
-            top: 13.8%;
+            top: 20.5%;
             left: 11%;
             right: 11%;
             display: flex;
             flex-direction: column;
-            gap: 0.85cqw;
+            gap: 1.1cqw;
         }
 
         .hero-text h1 {
             margin: 0;
-            font-size: 7.1cqw;
+            font-size: 7.0cqw;
             line-height: 1.02;
             letter-spacing: 0.12em;
             font-weight: 600;
@@ -76,7 +76,7 @@
 
         .hero-text h2 {
             margin: 0;
-            font-size: 3.05cqw;
+            font-size: 3.0cqw;
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--silver);
@@ -84,30 +84,36 @@
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
         }
 
+        .lead-group {
+            margin: 1.4cqw auto 0;
+            max-width: 96%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75cqw;
+        }
+
         .hero-text .lead {
-            margin: 0.95cqw auto 0;
-            max-width: 98%;
+            margin: 0;
             font-style: italic;
-            font-size: 3.18cqw;
-            line-height: 1.25;
-            text-wrap: pretty;
+            font-size: 2.95cqw;
+            line-height: 1.24;
+            text-wrap: balance;
             color: var(--text);
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
         }
 
         .middle-box {
             position: absolute;
-            top: 41.2%;
-            bottom: 31.2%;
+            top: 49.5%;
+            bottom: 30.8%;
             left: 11%;
             right: 11%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: 0.4cqw 0;
-            gap: 0.9cqw;
-            line-height: 1.18;
+            gap: 0.65cqw;
+            line-height: 1.16;
         }
 
         .middle-box > div {
@@ -118,30 +124,35 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 1.4cqw;
-            color: #ffffff;
+            gap: 1.6cqw;
+            color: var(--silver);
             font-family: "Cormorant Garamond", Georgia, serif;
-            font-weight: 700;
-            letter-spacing: 0.2em;
+            font-weight: 600;
+            letter-spacing: 0.24em;
             text-transform: uppercase;
-            font-size: 2.75cqw;
-            margin-bottom: 0.3cqw;
-            padding: 0 1.2cqw;
-            background: radial-gradient(ellipse at center, rgba(9, 9, 11, 0.85) 0%, rgba(9, 9, 11, 0) 78%);
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 1);
+            font-size: 2.35cqw;
+            margin-bottom: 0.35cqw;
+            padding: 0;
+            background: none;
+            border-radius: 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
         }
 
         .box-label::before,
         .box-label::after {
             content: "";
-            width: 5cqw;
+            width: 6.5cqw;
             height: 1px;
-            background: rgba(229, 229, 232, 0.5);
+            background: linear-gradient(90deg, transparent, rgba(229, 229, 232, 0.65));
+        }
+
+        .box-label::after {
+            background: linear-gradient(270deg, transparent, rgba(229, 229, 232, 0.65));
         }
 
         .box-value {
             color: #ffffff;
-            font-size: 3.25cqw;
+            font-size: 3.1cqw;
             text-wrap: balance;
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98);
         }
@@ -149,7 +160,7 @@
         .dress-code {
             opacity: 0.96;
             font-style: italic;
-            font-size: 2.85cqw;
+            font-size: 2.75cqw;
             color: var(--silver);
             text-wrap: balance;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.96);
@@ -157,24 +168,23 @@
 
         .qr-area {
             position: absolute;
-            top: 66.2%;
+            top: 69.8%;
             bottom: 16.8%;
             left: 15%;
             right: 15%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4.2cqw;
+            gap: 3.6cqw;
             text-align: left;
         }
 
         .qr-area img {
             height: 100%;
-            max-height: 122px;
             aspect-ratio: 1 / 1;
             background: #fff;
-            padding: 1.1cqw;
-            border-radius: 0.9cqw;
+            padding: 1cqw;
+            border-radius: 0.8cqw;
             display: block;
             flex-shrink: 0;
         }
@@ -377,9 +387,14 @@
         <div class="hero-text">
             <h1>ПРИГЛАШЕНИЕ</h1>
             <h2>На мужскую фотосессию</h2>
-            <p class="lead">
-                Сквозь годы, радости и испытания мы прошли большой путь — менялись времена, но главной опорой всегда оставалась наша семья. Пришло время собрать всех мужчин в одном кадре, чтобы запечатлеть силу, характер и связь поколений, которые достойны остаться не только в памяти, но и на фотографиях.
-            </p>
+            <div class="lead-group">
+                <p class="lead">
+                    Сквозь годы, радости и испытания мы прошли большой путь — менялись времена, но главной опорой всегда оставалась наша семья.
+                </p>
+                <p class="lead">
+                    Пришло время собрать всех мужчин в одном кадре, чтобы запечатлеть силу, характер и связь поколений, которые достойны остаться не только в памяти, но и на фотографиях.
+                </p>
+            </div>
         </div>
 
         <div class="middle-box">
@@ -445,9 +460,20 @@
     const VOTED_KEY = "photoshoot_voted_v4";
 
     document.getElementById("photographer-link").href = PHOTOGRAPHER_URL;
-    document.getElementById("qr-img").src =
+
+    const qrImg = document.getElementById("qr-img");
+    const qrPrimary =
         "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" +
         encodeURIComponent(INVITE_URL);
+    const qrFallback =
+        "https://quickchart.io/qr?size=240&text=" +
+        encodeURIComponent(INVITE_URL);
+    qrImg.onerror = () => {
+        if (qrImg.dataset.fallbackApplied) return;
+        qrImg.dataset.fallbackApplied = "1";
+        qrImg.src = qrFallback;
+    };
+    qrImg.src = qrPrimary;
 
     let initialDates = [];
     try {
