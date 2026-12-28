@@ -238,103 +238,14 @@
             border-radius: 10px;
             padding: 16px;
             font-family: system-ui, -apple-system, sans-serif;
-            display: grid;
-            gap: 14px;
-        }
-
-        .controls-title {
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 6px;
-        }
-
-        .input {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: #0d0d10;
-            color: var(--text);
-            font-size: 14px;
-            outline: none;
-        }
-
-        .dates {
             display: flex;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .date-btn {
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: transparent;
-            color: var(--text);
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .date-btn.active {
-            background: #ffffff;
-            color: #0b0b0d;
-            border-color: #ffffff;
-            font-weight: 600;
-        }
-
-        .results {
-            display: grid;
             gap: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            padding-top: 12px;
-        }
-
-        .result-row {
-            display: grid;
-            gap: 4px;
-        }
-
-        .result-head {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--text);
-        }
-
-        .bar-bg {
-            height: 6px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .bar-fill {
-            height: 100%;
-            background: #ffffff;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        .voters {
-            font-size: 11px;
-            color: var(--muted);
-            line-height: 1.3;
-        }
-
-        .status-msg {
-            font-size: 12px;
-            color: var(--silver);
-            min-height: 16px;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
         }
 
         .btn {
-            padding: 10px 14px;
+            padding: 10px 16px;
             border-radius: 6px;
             border: 0;
             background: #ffffff;
@@ -343,11 +254,6 @@
             text-decoration: none;
             cursor: pointer;
             font-size: 13px;
-        }
-
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
         }
 
         .btn.secondary {
@@ -365,10 +271,11 @@
             body {
                 padding: 0;
                 background: none;
+                gap: 0;
             }
 
             .controls {
-                display: none;
+                display: none !important;
             }
 
             .card {
@@ -401,7 +308,7 @@
         <div class="middle-box">
             <div>
                 <div class="box-label">Дата и время</div>
-                <div class="box-value" id="selected-dates">14, 15, 23 или 24 января (выберем вместе)</div>
+                <div class="box-value">14, 15, 23 или 24 января (выберем вместе)</div>
             </div>
             <div>
                 <div class="box-label">Место</div>
@@ -425,38 +332,13 @@
 </article>
 
 <section class="controls">
-    <div>
-        <div class="controls-title">Ваше имя (чтобы в голосовании было видно, кто выбрал дату):</div>
-        <input class="input" id="voter-name" type="text" placeholder="Например: Алексей" maxlength="40" />
-    </div>
-
-    <div>
-        <div class="controls-title">Выберите удобные даты (можно несколько):</div>
-        <div class="dates" id="dates-list"></div>
-    </div>
-
-    <div class="actions">
-        <button class="btn" id="vote-btn" type="button">Проголосовать</button>
-        <a class="btn secondary" id="photographer-link" href="#" target="_blank" rel="noopener">Написать фотографу</a>
-        <button class="btn secondary" type="button" onclick="window.print()">Печать</button>
-    </div>
-
-    <div class="status-msg" id="status-msg"></div>
-
-    <div class="results" id="results-box">
-        <div class="controls-title" style="margin: 0;">Текущие результаты голосования:</div>
-        <div id="results-list"></div>
-    </div>
+    <a class="btn" id="photographer-link" href="#" target="_blank" rel="noopener">Написать фотографу</a>
+    <button class="btn secondary" type="button" onclick="window.print()">Печать</button>
 </section>
 
 <script>
     const INVITE_URL = "https://oevtikhova.github.io/photoshoot-invite/";
     const PHOTOGRAPHER_URL = "https://t.me/olgaevtikhova";
-    const DATES = ["14 января", "15 января", "23 января", "24 января"];
-    const POLL_API_URL = "https://script.google.com/macros/s/AKfycbwN3DlB_TLQ4ft9ofkSh98iERkdSAIccP6G7XVdvOTNmgZ__QBdVBcJMCGHSgZmFHCs/exec";
-
-    const STORAGE_KEY = "photoshoot_selected_dates_v4";
-    const VOTED_KEY = "photoshoot_voted_v4";
 
     document.getElementById("photographer-link").href = PHOTOGRAPHER_URL;
 
@@ -473,127 +355,6 @@
         qrImg.src = qrFallback;
     };
     qrImg.src = qrPrimary;
-
-    let initialDates = [];
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        if (Array.isArray(saved)) {
-            initialDates = saved.filter((d) => DATES.includes(d));
-        }
-    } catch (_) {}
-
-    const chosen = new Set(initialDates);
-    const datesEl = document.getElementById("dates-list");
-    const selectedEl = document.getElementById("selected-dates");
-    const statusEl = document.getElementById("status-msg");
-    const resultsListEl = document.getElementById("results-list");
-    const voteBtn = document.getElementById("vote-btn");
-    const nameInput = document.getElementById("voter-name");
-
-    function renderSelectedDates() {
-        selectedEl.textContent = chosen.size
-            ? [...chosen].join(", ")
-            : "14, 15, 23 или 24 января (выберем вместе)";
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify([...chosen]));
-        } catch (_) {}
-    }
-
-    function renderResults(counts = {}, voters = {}) {
-        const maxCount = Math.max(1, ...DATES.map((d) => counts[d] || 0));
-        resultsListEl.innerHTML = DATES.map((d) => {
-            const c = counts[d] || 0;
-            const pct = Math.round((c / maxCount) * 100);
-            const names = (voters[d] || []).join(", ");
-            return `
-                <div class="result-row">
-                    <div class="result-head">
-                        <span>${d}</span>
-                        <strong>${c}</strong>
-                    </div>
-                    <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-                    ${names ? `<div class="voters">${names}</div>` : ""}
-                </div>
-            `;
-        }).join("");
-    }
-
-    DATES.forEach((d) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "date-btn" + (chosen.has(d) ? " active" : "");
-        btn.textContent = d;
-        btn.addEventListener("click", () => {
-            if (chosen.has(d)) {
-                chosen.delete(d);
-            } else {
-                chosen.add(d);
-            }
-            btn.classList.toggle("active");
-            renderSelectedDates();
-        });
-        datesEl.appendChild(btn);
-    });
-
-    renderSelectedDates();
-    renderResults();
-
-    async function loadResults() {
-        if (!POLL_API_URL || POLL_API_URL.includes("PASTE_YOUR")) {
-            statusEl.textContent = "Чтобы включить общие счётчики, вставьте URL Google Apps Script.";
-            return;
-        }
-        try {
-            const res = await fetch(`${POLL_API_URL}?t=${Date.now()}`, { cache: "no-store" });
-            const data = await res.json();
-            if (data.ok) {
-                renderResults(data.counts, data.voters);
-                statusEl.textContent = "";
-            }
-        } catch (_) {
-            statusEl.textContent = "Не удалось загрузить текущие результаты (проверьте доступ к таблице/скрипту).";
-        }
-    }
-
-    voteBtn.addEventListener("click", async () => {
-        if (!chosen.size) {
-            statusEl.textContent = "Сначала выберите хотя бы одну дату.";
-            return;
-        }
-        if (!POLL_API_URL || POLL_API_URL.includes("PASTE_YOUR")) {
-            statusEl.textContent = "Сначала укажите POLL_API_URL в коде.";
-            return;
-        }
-
-        const voterName = nameInput.value.trim() || "Без имени";
-        voteBtn.disabled = true;
-        statusEl.textContent = "Сохраняем голос...";
-
-        try {
-            await fetch(POLL_API_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({
-                    name: voterName,
-                    dates: [...chosen]
-                })
-            });
-
-            await new Promise((r) => setTimeout(r, 900));
-            await loadResults();
-            statusEl.textContent = `Спасибо, ${voterName}! Ваш голос отправлен.`;
-            try {
-                localStorage.setItem(VOTED_KEY, "1");
-            } catch (_) {}
-        } catch (_) {
-            statusEl.textContent = "Ошибка соединения. Попробуйте ещё раз.";
-        } finally {
-            voteBtn.disabled = false;
-        }
-    });
-
-    loadResults();
 </script>
 </body>
 </html>
